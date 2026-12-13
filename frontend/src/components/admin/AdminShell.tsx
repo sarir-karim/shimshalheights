@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bell, BedDouble, CalendarCheck, ExternalLink, Images, LayoutDashboard, LogOut, Mail, Menu, MessageSquareQuote, Settings, UtensilsCrossed, X, type LucideIcon } from "lucide-react";
+import { Bell, BedDouble, CalendarCheck, ExternalLink, Images, LayoutDashboard, LogOut, Mail, Menu, MessageSquareQuote, Settings, Tent, UtensilsCrossed, X, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/components/admin/AuthProvider";
 import { api } from "@/lib/adminApi";
 import { fmtDateTime } from "@/lib/format";
@@ -20,6 +20,7 @@ export const adminNav: NavItem[] = [
   { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote, adminOnly: true },
   { href: "/admin/messages", label: "Messages", icon: Mail },
   { href: "/admin/homepage", label: "Homepage", icon: LayoutDashboard, adminOnly: true },
+  { href: "/admin/camping", label: "Camping", icon: Tent, adminOnly: true },
   { href: "/admin/settings", label: "Settings", icon: Settings, adminOnly: true },
 ];
 

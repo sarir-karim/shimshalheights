@@ -32,7 +32,7 @@ export const updateSettings = asyncHandler(async (req, res) => {
   ok(res, toClient(settings));
 });
 
-const sections = new Set(['Hero','AboutPreview','FeaturedRooms','Facilities','RestaurantPreview','ShimshalExperience','GalleryPreview','Testimonials','LocationSection','CallToAction']);
+const sections = new Set(['Hero','AboutPreview','FeaturedRooms','Facilities','RestaurantPreview','ShimshalExperience','GalleryPreview','Testimonials','LocationSection','CallToAction','Camping']);
 export const saveHomepageSection = asyncHandler(async (req, res) => {
   const section = req.params.section;
   if (!sections.has(section)) throw AppError.badRequest("Unknown homepage section");

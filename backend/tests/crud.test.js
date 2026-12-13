@@ -213,6 +213,24 @@ describe("contact messages", () => {
 });
 
 describe("settings", () => {
+  it("lets admins publish campsite copy and images without changing homepage sections", async () => {
+    const edit = (section, cookie, fields, imageKeys = []) => t.api("PUT", `/settings/homepage/${section}`, {
+      cookie,
+      form: imageForm({ content: JSON.stringify(fields), imageKeys: JSON.stringify(imageKeys) }, "images", imageKeys.length),
+    });
+    const homepage = { title: "Hotel homepage" };
+    const camping = { heroTitle: "Camping in Upper Hunza", heroImageAlt: "Tents below the mountains" };
+    assert.equal((await edit("Hero", admin, homepage)).status, 200);
+    assert.equal((await edit("Camping", staff, camping)).status, 403);
+    const saved = await edit("Camping", admin, camping, ["heroImage", "campingImage"]);
+    assert.equal(saved.status, 200, JSON.stringify(saved.body));
+    const published = (await t.api("GET", "/settings")).body.data.homepage;
+    assert.deepEqual(published.Hero, homepage);
+    assert.equal(published.Camping.heroTitle, camping.heroTitle);
+    assert.equal(published.Camping.heroImageAlt, camping.heroImageAlt);
+    assert.match(published.Camping.heroImage, /^https:\/\/res\.cloudinary\.com\//);
+    assert.match(published.Camping.campingImage, /^https:\/\/res\.cloudinary\.com\//);
+  });
   it("is public to read and admin-only to change; supports partial updates and the logo", async () => {
     const get = await t.api("GET", "/settings");
     assert.equal(get.status, 200); assert.equal(get.body.data.hotelName, "Shimshal Heights");
