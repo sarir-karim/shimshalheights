@@ -7,7 +7,7 @@ import { getRooms } from "@/services/dataService";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = ["", "/rooms", "/restaurant", "/facilities", "/gallery", "/about", "/contact", "/booking"];
+  const staticRoutes = ["", "/rooms", "/camping", "/restaurant", "/facilities", "/gallery", "/about", "/contact", "/booking"];
   const rooms = await getRooms().catch(() => []); // API unreachable at build time: static pages only
   return [
     ...staticRoutes.map((path) => ({ url: `${siteUrl}${path}`, changeFrequency: "weekly" as const, priority: path === "" ? 1 : 0.7 })),

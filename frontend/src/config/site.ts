@@ -32,6 +32,7 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:300
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Rooms & Suites", href: "/rooms" },
+  { label: "Camping", href: "/camping" },
   { label: "Restaurant", href: "/restaurant" },
   { label: "Facilities", href: "/facilities" },
   { label: "Gallery", href: "/gallery" },

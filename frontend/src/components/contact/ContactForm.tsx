@@ -10,10 +10,13 @@ import { ApiError } from "@/lib/adminApi";
 import { contactSchema, type ContactValues } from "@/lib/contact";
 import { sendContactMessage } from "@/services/contactService";
 
-export function ContactForm() {
+export function ContactForm({ fixedSubject, messageHint }: { fixedSubject?: string; messageHint?: string } = {}) {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ContactValues>({ resolver: zodResolver(contactSchema) });
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ContactValues>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: fixedSubject ? { subject: fixedSubject } : undefined,
+  });
 
   const onSubmit = async (values: ContactValues) => {
     setError(null);
@@ -42,8 +45,8 @@ export function ContactForm() {
       <Field id="c-name" label="Name" error={errors.name?.message}><input id="c-name" autoComplete="name" className="input-field" {...register("name")} /></Field>
       <Field id="c-email" label="Email" error={errors.email?.message}><input id="c-email" type="email" autoComplete="email" className="input-field" {...register("email")} /></Field>
       <Field id="c-phone" label="Phone (optional)" error={errors.phone?.message}><input id="c-phone" type="tel" autoComplete="tel" className="input-field" {...register("phone")} /></Field>
-      <Field id="c-subject" label="Subject" error={errors.subject?.message}><input id="c-subject" className="input-field" {...register("subject")} /></Field>
-      <Field id="c-message" label="Message" error={errors.message?.message} className="sm:col-span-2"><textarea id="c-message" rows={6} className="input-field" {...register("message")} /></Field>
+      <Field id="c-subject" label="Subject" error={errors.subject?.message}><input id="c-subject" className="input-field" defaultValue={fixedSubject} readOnly={Boolean(fixedSubject)} {...register("subject")} /></Field>
+      <Field id="c-message" label="Message" error={errors.message?.message} className="sm:col-span-2"><textarea id="c-message" rows={6} className="input-field" placeholder={messageHint} {...register("message")} /></Field>
       <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="c-website">Leave this field empty</label>
         <input id="c-website" tabIndex={-1} autoComplete="off" {...register("website")} />

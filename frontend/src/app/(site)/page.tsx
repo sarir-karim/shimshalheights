@@ -13,6 +13,9 @@ import { LocationSection } from "@/components/home/LocationSection";
 import { CallToAction } from "@/components/home/CallToAction";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { placeholders } from "@/config/content";
+import { campingImage } from "@/config/camping";
+import { ButtonLink } from "@/components/ui/Button";
+import { SmartImage } from "@/components/ui/SmartImage";
 import {
   getExperiences, getFacilities, getFeaturedGalleryImages, getFeaturedRooms, getMenuHighlights, getRestaurant, getSiteImages, getSiteSettings, getTestimonials,
 } from "@/services/dataService";
@@ -37,6 +40,16 @@ export default async function HomePage() {
       <Hero content={homepage.Hero} name={settings.name} image={photo('Hero', 'backgroundImage', images.hero)} />
       <AboutPreview content={homepage.AboutPreview} image={photo('AboutPreview', 'mainImage', images.about)} secondary={photo('AboutPreview', 'secondaryImage', images.aboutSecondary)} />
       <FeaturedRooms content={homepage.FeaturedRooms} rooms={rooms} />
+      <section className="section bg-stone-deep" aria-labelledby="home-camping-title">
+        <div className="container-page grid items-center gap-8 md:grid-cols-2 lg:gap-16">
+          <SmartImage image={campingImage} sizes="(min-width: 768px) 50vw, 100vw" wrapperClassName="aspect-[16/10] rounded-xl2" />
+          <div>
+            <h2 id="home-camping-title" className="text-3xl sm:text-4xl">Camping in Shimshal Valley</h2>
+            <p className="mt-4 max-w-md text-slate-soft">Plan a night outdoors at the Shimshal Heights campsite, located separately from the hotel.</p>
+            <ButtonLink href="/camping" className="mt-6">Explore the Campsite</ButtonLink>
+          </div>
+        </div>
+      </section>
       <Facilities content={homepage.Facilities} facilities={homeFacilities} />
       <RestaurantPreview content={homepage.RestaurantPreview} highlights={menu} image={photo('RestaurantPreview', 'mainImage', restaurant.images[0] ?? placeholders.generic)} />
       <ShimshalExperience content={homepage.ShimshalExperience} items={homeExperiences} />
